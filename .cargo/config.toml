@@ -1,0 +1,13 @@
+[build]
+target = "aarch64-unknown-none-softfloat"
+
+[target.aarch64-unknown-none-softfloat]
+rustflags = [
+  "-C", "link-arg=-Tlinker.ld",
+  "-C", "link-arg=-L/home/teyn/kernel",
+  "-C", "target-cpu=cortex-a72",
+]
+
+[unstable]
+build-std = ["core", "compiler_builtins"]
+
