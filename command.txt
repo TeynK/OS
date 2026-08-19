@@ -1,0 +1,8 @@
+qemu-system-aarch64 -machine virt -cpu cortex-a72 -m 512M \
+  -nographic -kernel target/aarch64-unknown-none-softfloat/debug/kernel -s -S
+
+ctrl a x
+
+gdb-multiarch target/aarch64-unknown-none-softfloat/debug/kernel
+set architecture aarch64
+target remote :1234

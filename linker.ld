@@ -16,6 +16,7 @@ SECTIONS {
         __stack_bottom = .;
         . += 0x4000;
         __stack_top = .; }
+    . = ALIGN(8);
     __bss_end = .;
 
     /DISCARD/ : { *(.eh_frame*) *(.comment) }

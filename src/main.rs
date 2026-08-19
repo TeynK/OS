@@ -20,8 +20,16 @@ core::arch::global_asm!(
     .section .text._start
     .global _start
 _start:
-    ldr x0, = __stack_top
-    mov sp, x0
-    bl kmain
+    ldr x0, = __bss_start
+    ldr x1, = __bss_end
+    .Lzero_bss:
+        cmp x0, x1
+        b.hs .Lset_sp 
+        str xzr, [x0], #8
+        b .Lzero_bss
+    .Lset_sp:
+        ldr x0, = __stack_top
+        mov sp, x0
+        bl kmain
 "#
 );
