@@ -16,6 +16,7 @@ pub extern "C" fn kmain() -> ! {
 }
 
 // cbz부분 코어 체크 아직 못함. 확인필요
+// EL2 진입시 EL1 하강 코드 필요. QEMU virt는 EL1 진입이라 검증 불가
 
 core::arch::global_asm!(
     r#"
@@ -23,6 +24,7 @@ core::arch::global_asm!(
     .global _start
 _start:
     mrs x9, MPIDR_EL1
+    mrs x10, CurrentEL
     and x9, x9, #0xff
     cbnz x9, .Lpark 
     ldr x0, = __bss_start
