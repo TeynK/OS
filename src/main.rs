@@ -15,11 +15,16 @@ pub extern "C" fn kmain() -> ! {
     loop {}
 }
 
+// cbz부분 코어 체크 아직 못함. 확인필요
+
 core::arch::global_asm!(
     r#"
     .section .text._start
     .global _start
 _start:
+    mrs x9, MPIDR_EL1
+    and x9, x9, #0xff
+    cbnz x9, .Lpark 
     ldr x0, = __bss_start
     ldr x1, = __bss_end
     .Lzero_bss:
@@ -31,5 +36,8 @@ _start:
         ldr x0, = __stack_top
         mov sp, x0
         bl kmain
+    .Lpark:
+        wfe
+        b .Lpark
 "#
 );
