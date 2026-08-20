@@ -1,0 +1,7 @@
+?
+0xff
+currentEL = 0x4, EL1
+[31m[ERROR][0m 크아아악
+42 ff Some(7)
+panicked at src/main.rs:28:5:
+test panic 42

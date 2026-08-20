@@ -1,6 +1,15 @@
-qemu-system-aarch64 -machine virt -cpu cortex-a72 -m 512M \
-  -smp 4 \
-  -nographic -kernel target/aarch64-unknown-none-softfloat/debug/kernel -s -S
+qemu-system-aarch64 \
+  -machine virt -cpu cortex-a72 -m 512M \
+  -nographic -serial mon:stdio \
+  -kernel target/aarch64-unknown-none-softfloat/debug/kernel
+
+qemu-system-aarch64 \
+  -machine virt -cpu cortex-a72 -m 512M \
+  -nographic -serial file:log.txt \
+  -kernel target/aarch64-unknown-none-softfloat/debug/kernel
+
+pkill -f qemu-system-aarch64
+grep ERROR log.txt
 
 ctrl a x
 

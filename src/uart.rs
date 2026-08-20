@@ -42,14 +42,23 @@ pub fn _print(args: core::fmt::Arguments) {
 
 #[macro_export]
 macro_rules! print {
-    ($($arg:tt)*) => {
+    ($($arg:tt)*) => {{
         $crate::uart::_print(format_args!($($arg)*));
-    };
+    }};
 }
 
 #[macro_export]
 macro_rules! println {
-    () => {$crate::print!("\n")};
-    ($fmt:expr) => {$crate::print!(concat!($fmt, "\n"))};
-    ($fmt:expr, $($arg:tt)*) => {$crate::print!(concat!($fmt, "\n"), $($arg)*)};
+    () => {{$crate::print!("\n")}};
+    ($fmt:expr) => {{$crate::print!(concat!($fmt, "\n"))}};
+    ($fmt:expr, $($arg:tt)*) => {{$crate::print!(concat!($fmt, "\n"), $($arg)*)}};
 }
+
+#[macro_export]
+macro_rules! log_info  { ($($arg:tt)*) => { $crate::println!("[INFO ] {}", format_args!($($arg)*)) }; }
+#[macro_export]
+macro_rules! log_error { ($($arg:tt)*) => { $crate::println!("\x1b[31m[ERROR]\x1b[0m {}", format_args!($($arg)*)) }; }
+#[macro_export]
+macro_rules! log_warn  { ($($arg:tt)*) => { $crate::println!("[WARN ] {}", format_args!($($arg)*)) }; }
+#[macro_export]
+macro_rules! log_debug { ($($arg:tt)*) => { $crate::println!("[DEBUG] {}", format_args!($($arg)*)) }; }

@@ -23,6 +23,9 @@ pub extern "C" fn kmain() -> ! {
         core::arch::asm!("mrs {}, currentEL", out(reg) el);
     }
     println!("currentEL = {:#x}, EL{}", el, el >> 2);
+    log_error!("크아아악");
+    println!("{} {:x} {:?}", 42, 255, Some(7));
+    panic!("test panic {}", 42);
     loop {}
 }
 
