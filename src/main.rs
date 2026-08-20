@@ -1,9 +1,13 @@
 #![no_std]
 #![no_main]
+mod uart;
 
 #[panic_handler]
 fn panic(_info: &core::panic::PanicInfo) -> ! {
-    loop {}
+    println!("{}", _info);
+    loop {
+        unsafe { core::arch::asm!("wfe") }
+    }
 }
 
 #[unsafe(no_mangle)]
@@ -12,6 +16,13 @@ pub static mut TEST: [u8; 64] = [0; 64];
 
 #[unsafe(no_mangle)]
 pub extern "C" fn kmain() -> ! {
+    println!("?");
+    println!("{:#x}", 255);
+    let el: u64;
+    unsafe {
+        core::arch::asm!("mrs {}, currentEL", out(reg) el);
+    }
+    println!("currentEL = {:#x}, EL{}", el, el >> 2);
     loop {}
 }
 
