@@ -1,10 +1,20 @@
 #![no_std]
 #![no_main]
+mod sync;
 mod uart;
 
 #[panic_handler]
 fn panic(_info: &core::panic::PanicInfo) -> ! {
-    println!("{}", _info);
+    use core::fmt::Write;
+    match uart::UART.try_lock() {
+        Some(mut g) => {
+            let _ = writeln!(g, "[locked] {}", _info);
+        }
+        None => {
+            let mut u = unsafe { uart::Uart::new(0x0900_0000) };
+            let _ = writeln!(u, "[bypass] {}", _info);
+        }
+    }
     loop {
         unsafe { core::arch::asm!("wfe") }
     }
@@ -14,18 +24,9 @@ fn panic(_info: &core::panic::PanicInfo) -> ! {
 #[used]
 pub static mut TEST: [u8; 64] = [0; 64];
 
+
 #[unsafe(no_mangle)]
 pub extern "C" fn kmain() -> ! {
-    println!("?");
-    println!("{:#x}", 255);
-    let el: u64;
-    unsafe {
-        core::arch::asm!("mrs {}, currentEL", out(reg) el);
-    }
-    println!("currentEL = {:#x}, EL{}", el, el >> 2);
-    log_error!("크아아악");
-    println!("{} {:x} {:?}", 42, 255, Some(7));
-    panic!("test panic {}", 42);
     loop {}
 }
 

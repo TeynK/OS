@@ -1,3 +1,5 @@
+use crate::sync;
+
 const UARTDR: usize = 0x000;
 const UARTFR: usize = 0x018;
 const TXFF: u32 = 1 << 5;
@@ -33,7 +35,8 @@ impl core::fmt::Write for Uart {
     }
 }
 
-pub static UART: spin::Mutex<Uart> = spin::Mutex::new(unsafe { Uart::new(0x0900_0000) });
+pub static UART: sync::IrqSafeMutex<Uart> =
+    sync::IrqSafeMutex::new(unsafe { Uart::new(0x0900_0000) });
 
 pub fn _print(args: core::fmt::Arguments) {
     use core::fmt::Write;
