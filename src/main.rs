@@ -24,9 +24,9 @@ fn panic(_info: &core::panic::PanicInfo) -> ! {
 #[used]
 pub static mut TEST: [u8; 64] = [0; 64];
 
-
 #[unsafe(no_mangle)]
 pub extern "C" fn kmain() -> ! {
+    println!("hello world!");
     loop {}
 }
 
@@ -40,7 +40,10 @@ core::arch::global_asm!(
 _start:
     mrs x9, MPIDR_EL1
     mrs x10, CurrentEL
-    and x9, x9, #0xff
+    movz x11, #0xffff
+    movk x11, #0x00ff, lsl #16    
+    movk x11, #0xff, lsl #32
+    and x9, x9, x11
     cbnz x9, .Lpark 
     ldr x0, = __bss_start
     ldr x1, = __bss_end
