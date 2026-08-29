@@ -1,5 +1,6 @@
 #![no_std]
 #![no_main]
+mod exception;
 mod sync;
 mod uart;
 
@@ -27,6 +28,16 @@ pub static mut TEST: [u8; 64] = [0; 64];
 #[unsafe(no_mangle)]
 pub extern "C" fn kmain() -> ! {
     println!("hello world!");
+    unsafe {
+        core::arch::asm!(
+            "adrp {tmp}, vector_table",
+            "add {tmp}, {tmp}, :lo12:vector_table",
+            "msr VBAR_EL1, {tmp}",
+            "isb",
+            tmp = out(reg) _,
+        );
+        core::arch::asm!("brk #0")
+    };
     loop {}
 }
 

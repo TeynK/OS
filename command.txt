@@ -18,3 +18,5 @@ set architecture aarch64
 target remote :1234
 
 cargo objdump --bin kernel -- -d
+
+rust-objdump -d --disassemble-symbols=kmain target/aarch64-unknown-none-softfloat/debug/kernel
